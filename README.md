@@ -13,7 +13,7 @@ Authentication for [Evolution CMS](https://github.com/evolution-cms/evolution) 3
 
 ## See it in action
 
-[![The sign-in widget](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/01-sign-in-widget.mp4)
+[![The sign-in widget](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.mp4)
 
 More: [all 16 demo clips](https://github.com/elcreator/videoassets/blob/main/aSocial/README.md)
 
@@ -89,11 +89,11 @@ The snippets, all of which take `&return=` to come back to the page they sit on.
 
 The modal is progressive: with JavaScript off the dialog renders inline, so the trigger is never a dead button.
 
-[![Modal mode](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/04-modal-mode.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/04-modal-mode.mp4)
+[![Modal mode](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/04-modal-mode.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/04-modal-mode.mp4)
 
-[![Provider buttons only, and a social sign-up](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/05-buttons-only-social-sign-up.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/05-buttons-only-social-sign-up.mp4)
+[![Provider buttons only, and a social sign-up](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/05-buttons-only-social-sign-up.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/05-buttons-only-social-sign-up.mp4)
 
-[![E-mail and password only](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/06-credentials-only.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/06-credentials-only.mp4)
+[![E-mail and password only](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/06-credentials-only.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/06-credentials-only.mp4)
 
 ### Google One Tap and automatic sign-in
 
@@ -122,7 +122,7 @@ In the Google console add your site under **Authorized JavaScript origins** (sch
 - **No loops.** After a refused attempt the prompt stays away for ten minutes.
 - **CSP.** If you send one, allow `https://accounts.google.com/gsi/client` in `script-src`, `https://accounts.google.com/gsi/style` in `style-src` and `https://accounts.google.com/gsi/` in `frame-src` and `connect-src`. The prompt's own script is inline.
 
-[![Optional packages command](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/16-packages-command.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/16-packages-command.mp4)
+[![Optional packages command](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/16-packages-command.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/16-packages-command.mp4)
 
 ### Styling
 
@@ -160,7 +160,7 @@ Or replace a whole view without publishing:
 'ui' => ['views' => ['login' => 'mytheme::auth.box']],
 ```
 
-[![Retinting with custom properties](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/15-styling.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/15-styling.mp4)
+[![Retinting with custom properties](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/15-styling.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/15-styling.mp4)
 
 ---
 
@@ -180,7 +180,7 @@ Or replace a whole view without publishing:
 
 gives `/auth/in/google` and `/auth/in/google/back`. Callback URLs are derived from the same values, so they always follow the prefix — **re-register the redirect URI in each provider's console after changing it on a live site.**
 
-[![Configurable URL prefix](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/14-url-prefix.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/14-url-prefix.mp4)
+[![Configurable URL prefix](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/14-url-prefix.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/14-url-prefix.mp4)
 
 ### Context
 
@@ -194,7 +194,7 @@ Evolution CMS 3.x keeps manager users and web users in one `users` table, separa
 
 Manager login requires an explicit `ASOCIALAUTH_CONTEXT=mgr` or `auto`. Every manager social sign-in, including a resumed challenge, checks the user's current role before entering the login pipeline. Role 0 is refused; administrator role 1 and roles granting `access_permissions` are allowed. A Referer header only selects a requested context and never grants manager access.
 
-[![Sign in buttons on the manager login page](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/10-manager-login-button.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/10-manager-login-button.mp4)
+[![Sign in buttons on the manager login page](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/10-manager-login-button.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/10-manager-login-button.mp4)
 
 ### Providers
 
@@ -240,9 +240,9 @@ Something the catalogue has never heard of — an in-house Keycloak realm, a for
 
 `reset_path` is the page carrying `[[aSocialAuthCredentials? &form=`reset`]]`. **Front-end recovery does nothing until you set it** — the core's `PasswordRecoveryService` only ever builds a *manager* reset link and returns early on the front end, leaving the mail to an extra. This package sends it, but it needs to know where to point.
 
-[![Registration](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/02-register.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/02-register.mp4)
+[![Registration](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/02-register.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/02-register.mp4)
 
-[![Recover and reset a password](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/07-recover-and-reset-password.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/07-recover-and-reset-password.mp4)
+[![Recover and reset a password](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/07-recover-and-reset-password.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/07-recover-and-reset-password.mp4)
 
 ---
 
@@ -261,7 +261,7 @@ An identity already linked to someone else is **refused**, not moved — otherwi
 
 By default a user cannot remove their last identity (`linking.allow_unlink_last`), because an account created socially holds no password its owner knows.
 
-[![Linked accounts](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/08-linked-accounts.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/08-linked-accounts.mp4)
+[![Linked accounts](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/08-linked-accounts.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/08-linked-accounts.mp4)
 
 ### Matching by e-mail
 
@@ -295,7 +295,7 @@ The link needs no page of your own: the route handles the token and redirects. O
 
 The mirror-image defence is `linking.require_local_verified_email` (on by default): a provider vouching for an address proves the *arriving* person owns it, not that the account already holding it does. Without this, self-registration with someone else's address would collect their identity.
 
-[![Adding and proving an e-mail address](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/09-add-and-verify-email.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/09-add-and-verify-email.mp4)
+[![Adding and proving an e-mail address](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/09-add-and-verify-email.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/09-add-and-verify-email.mp4)
 
 ### Giving a social user manager rights
 
@@ -306,7 +306,7 @@ Two things worth knowing:
 - Social accounts are created with **role 0** — "no user role", a web user with no manager access at all. Any other default would hand manager standing to whoever completes an OAuth flow.
 - **A manager needs a real e-mail address.** Password recovery is the way back into a manager account and it works by e-mail; an account holding a `@social.invalid` placeholder has no route back if its provider is lost. Ask the owner to add a real address first — `Elcreator\aSocialAuth\Support\Promotion::canBecomeManager($userId)` answers this, and a warning is written to the event log if a role is granted anyway.
 
-[![Manager role warning](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/13-manager-role-warning.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/13-manager-role-warning.mp4)
+[![Manager role warning](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/13-manager-role-warning.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/13-manager-role-warning.mp4)
 
 ---
 
@@ -356,7 +356,7 @@ header('Location: ' . $destination);
 
 Nothing is signed in while a challenge is outstanding: `PendingLogin` holds a user id and expires in ten minutes, and the session is written only when the retried pipeline runs to completion.
 
-[![Two-step verification challenge](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/11-two-factor-challenge.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/11-two-factor-challenge.mp4)
+[![Two-step verification challenge](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/11-two-factor-challenge.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/11-two-factor-challenge.mp4)
 
 ---
 
@@ -430,7 +430,7 @@ Event::listen('evolution.OnSocialAuthLogin', function (array $params) {
 });
 ```
 
-[![Events in the event log](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/12-events-and-event-log.webp)](https://github.com/elcreator/videoassets/blob/main/aSocial/12-events-and-event-log.mp4)
+[![Events in the event log](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/12-events-and-event-log.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/12-events-and-event-log.mp4)
 
 ---
 
@@ -466,7 +466,7 @@ composer test
 
 ## Demo clips
 
-- [Signing in, and a wrong password](https://github.com/elcreator/videoassets/blob/main/aSocial/03-sign-in-and-wrong-password.mp4)
+- [Signing in, and a wrong password](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/03-sign-in-and-wrong-password.mp4)
 
 ---
 
