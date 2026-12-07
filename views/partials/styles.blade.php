@@ -88,7 +88,12 @@
         background: var(--asa-bg); color: var(--asa-fg);
     }
     .asocialauth__input:focus { outline: 2px solid var(--asa-accent); outline-offset: 1px; }
-    .asocialauth__check { display: flex; align-items: center; gap: .4rem; font-size: .82rem; }
+    .asocialauth__check {
+        display: flex; align-items: center; justify-content: flex-start; gap: .4rem;
+        font-size: .82rem; text-align: left;
+    }
+    /* Themes often give every input width: 100%; keep the box beside its label. */
+    .asocialauth__check input { width: auto; flex: none; margin: 0; }
     .asocialauth__submit {
         min-height: 44px; padding: .5rem 1rem; cursor: pointer;
         border: 1px solid var(--asa-accent); border-radius: var(--asa-radius);
