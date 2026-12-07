@@ -76,6 +76,13 @@ describe('styling', function () {
         }
     });
 
+    it('keeps the stay-signed-in box left-aligned beside its label under a theme that stretches inputs', function () {
+        $stylesheet = file_get_contents(__DIR__ . '/../../views/partials/styles.blade.php');
+
+        expect($stylesheet)->toMatch('/\.asocialauth__check \{[^}]*justify-content: flex-start/')
+            ->and($stylesheet)->toMatch('/\.asocialauth__check input \{[^}]*width: auto[^}]*flex: none/');
+    });
+
     it('drives its colours from custom properties so a retint needs no overrides', function () {
         $stylesheet = file_get_contents(__DIR__ . '/../../views/partials/styles.blade.php');
 
