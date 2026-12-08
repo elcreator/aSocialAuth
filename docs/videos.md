@@ -81,3 +81,12 @@ Every colour is an `--asa-*` custom property and every element has a stable clas
 `php artisan asocialauth:packages` lists the optional features and installs their packages (Google One Tap needs `firebase/php-jwt`).
 
 [![Packages command](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/16-packages-command.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/16-packages-command.mp4)
+
+## On a real shop
+
+The [evo-shop-demo](https://github.com/elcreator/evo-shop-demo) stand runs aSocialAuth in a small shop next to the other Evolution CMS commerce packages. Its full gallery is in [the stand's docs/videos.md](https://github.com/elcreator/evo-shop-demo/blob/main/docs/videos.md).
+
+### Signing in at checkout
+A returning customer signs in with aSocialAuth and comes back to the checkout with her details filled in.
+
+[![Sign in at checkout](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/09-sign-in-at-checkout.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/09-sign-in-at-checkout.mp4)
