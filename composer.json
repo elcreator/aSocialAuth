@@ -1,6 +1,6 @@
 {
   "name": "elcreator/asocialauth",
-  "description": "Social and password authentication for Evolution CMS: every HybridAuth provider, multi-provider account linking, and e-mail/password login, registration and recovery in one configurable widget.",
+  "description": "aSocialAuth helps Evolution CMS site owners let visitors sign in without friction by offering social login, e-mail and password, or both in one widget, with every identity linked to one account.",
   "type": "evolutioncms-plugin",
   "keywords": [
     "evo",
