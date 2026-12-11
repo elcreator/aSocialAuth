@@ -1,6 +1,8 @@
 # aSocialAuth
 
-Authentication for [Evolution CMS](https://github.com/evolution-cms/evolution) 3.5+ — social, password, or both, in one widget.
+aSocialAuth helps [Evolution CMS](https://github.com/evolution-cms/evolution) site owners let visitors sign in without friction by offering social login, e-mail and password, or both in one widget, with every identity linked to one account.
+
+[![The sign-in widget](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.mp4)
 
 - **Every provider the HybridAuth fork ships.** All 54 of them, catalogued as an enum. Enabling one is a config entry; there is no per-provider code.
 - **One account, many identities.** Sign in with Google today, add Telegram tomorrow — both open the same account. Identities are rows, not columns, so the tenth provider costs what the first did.
@@ -79,8 +81,6 @@ Parameters, Google One Tap and styling: [docs/widget.md](docs/widget.md).
 - [Videos](docs/videos.md)
 
 ## Videos
-
-[![The sign-in widget](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/01-sign-in-widget.mp4)
 
 More: [all 16 demo clips](docs/videos.md)
 
