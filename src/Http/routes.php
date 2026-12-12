@@ -5,6 +5,7 @@ use Elcreator\aSocialAuth\Http\Controllers\OneTapController;
 use Elcreator\aSocialAuth\Http\Controllers\SocialCallbackController;
 use Elcreator\aSocialAuth\Http\Controllers\SocialLinkController;
 use Elcreator\aSocialAuth\Http\Controllers\SocialLoginController;
+use Elcreator\aSocialAuth\Http\Middleware\NoReferrerOnRedirect;
 use Elcreator\aSocialAuth\Http\Middleware\VerifyRequestToken;
 use Elcreator\aSocialAuth\Support\Config;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +23,7 @@ if (!Config::routesEnabled()) {
 $providerPattern = Config::providerPattern();
 
 Route::prefix(Config::getRoutePrefix())
-    ->middleware(Config::routeMiddleware())
+    ->middleware([...Config::routeMiddleware(), NoReferrerOnRedirect::class])
     ->group(function () use ($providerPattern) {
 
         // The e-mail-and-password forms. Registered before {provider} because
