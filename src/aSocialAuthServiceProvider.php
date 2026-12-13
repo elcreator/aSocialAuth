@@ -10,6 +10,13 @@ use EvolutionCMS\ServiceProvider;
 
 class aSocialAuthServiceProvider extends ServiceProvider
 {
+    /**
+     * Manager icon: a Tabler name for 3.6 (check the installed blade-tabler-icons has it: `svg()` throws on one it
+     * lacks) and Font Awesome 5 for 3.5. No menu entry uses it yet.
+     */
+    public const MODULE_ICON = 'tabler-login-2';
+    public const MODULE_ICON_FALLBACK = 'fa fa-sign-in-alt';
+
     public function register(): void
     {
         $this->loadPluginsFrom(dirname(__DIR__) . '/plugins/');
