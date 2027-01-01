@@ -25,9 +25,13 @@ aSocialAuth helps [Evolution CMS](https://github.com/evolution-cms/evolution) si
 ## Installation
 
 ```bash
-composer require elcreator/asocialauth
+cd core
+php artisan package:installrequire elcreator/asocialauth "*"
 php artisan migrate
 ```
+
+The CMS's own command adds the package to `core/custom/composer.json` and puts the previous state back when the
+installation fails (Evolution CMS 3.5.9 and newer).
 
 Then switch it on:
 
