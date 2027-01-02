@@ -78,7 +78,14 @@ class SocialAuth
         }
     }
 
-    protected static function requireManagerAccess(int $userId): void
+    /**
+     * Apply the same role check before password and social manager logins.
+     *
+     * @internal
+     * @since 0.4.0 Exposed to the password login path.
+     * @throws SocialAuthException when the account cannot enter the manager
+     */
+    public static function requireManagerAccess(int $userId): void
     {
         $model = Config::getUserModel();
         $user = $model::query()->with('attributes')->find($userId);

@@ -27,9 +27,7 @@ it('reads the signed-in user for each context independently', function () {
     expect(Identity::currentContext())->toBe('web');
 });
 
-it('prefers the manager session when a visitor holds both', function () {
-    // Someone holding both is an administrator looking at the manager, and that
-    // is the account the identities widget should operate on.
+it('keeps manager precedence for callers asking about any session', function () {
     $_SESSION['mgrValidated']   = 1;
     $_SESSION['mgrInternalKey'] = 1;
     $_SESSION['webValidated']   = 1;

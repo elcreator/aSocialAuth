@@ -67,10 +67,10 @@ final class TestConfig
  */
 final class UserManager
 {
-    /** @var array<int, array> every payload passed to loginById() */
+    /** @var array<int, array> login payloads without passwords */
     public static array $logins = [];
 
-    /** @var \Throwable|null thrown by the next loginById() call */
+    /** @var \Throwable|null thrown by the next login attempt */
     public static ?Throwable $throw = null;
 
     public static function reset(): void
@@ -79,7 +79,32 @@ final class UserManager
         self::$throw  = null;
     }
 
+    /**
+     * Capture the target session before the core would check the password.
+     *
+     * @since 0.4.0
+     */
+    public static function login(array $userData)
+    {
+        unset($userData['password']);
+        self::recordLogin($userData);
+
+        return \EvolutionCMS\Models\User::query()->where('username', $userData['username'])->firstOrFail();
+    }
+
     public static function loginById(array $userData)
+    {
+        self::recordLogin($userData);
+
+        return (object) ['id' => $userData['id'] ?? null];
+    }
+
+    /**
+     * Let either login pipeline raise the configured challenge.
+     *
+     * @since 0.4.0
+     */
+    private static function recordLogin(array $userData): void
     {
         self::$logins[] = $userData;
 
@@ -89,8 +114,6 @@ final class UserManager
 
             throw $throw;
         }
-
-        return (object) ['id' => $userData['id'] ?? null];
     }
 
     public static function lastLogin(): ?array
@@ -205,6 +228,18 @@ final class TestEvoApp
     public function lastMail(): ?array
     {
         return $this->mail === [] ? null : $this->mail[count($this->mail) - 1];
+    }
+
+    public string $context = 'web';
+
+    /**
+     * The page rendering a widget can differ from its referring page.
+     *
+     * @since 0.4.0
+     */
+    public function getContext(): string
+    {
+        return $this->context;
     }
 
     public static string $siteUrl = 'https://example.test/';
@@ -479,6 +514,7 @@ function resetTestState(): void
     \Elcreator\aSocialAuth\Support\ProviderRegistry::flush();
     \Elcreator\aSocialAuth\Support\Renderer::resetStyles();
 
+    evo()->context   = 'web';
     evo()->mail      = [];
     evo()->events    = [];
     evo()->mailWorks = true;

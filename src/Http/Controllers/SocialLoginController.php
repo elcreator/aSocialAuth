@@ -15,14 +15,13 @@ use Illuminate\Http\Request;
  */
 class SocialLoginController extends SocialController
 {
+    /**
+     * Save the initiating context before leaving for the provider.
+     */
     public function __invoke(Request $request, string $provider)
     {
         $registered = $this->provider($provider);
-
-        // Decide the context here rather than in the callback: by the time the
-        // provider redirects back, the referring page — the only evidence of
-        // whether this started in the manager or on the front end — is gone.
-        $context = Config::resolveContext((string) $request->headers->get('referer', ''));
+        $context    = $this->context($request);
 
         FlowState::start(
             $registered->slug,

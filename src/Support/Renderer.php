@@ -145,7 +145,7 @@ class Renderer
     }
 
     /**
-     * The linked-accounts widget for whoever is currently signed in.
+     * Show only accounts linked to the user in the selected context.
      *
      * Renders nothing for a guest, so it is safe on a template shared with
      * anonymous visitors.
@@ -156,7 +156,13 @@ class Renderer
             return '';
         }
 
-        $userId = Identity::anyCurrentUserId();
+        $context = Config::configuredContext();
+        if ($context === Config::CONTEXT_AUTO) {
+            // We are rendering the page itself. Its referer is the previous page.
+            $context = evo()->getContext() === Config::CONTEXT_MGR ? Config::CONTEXT_MGR : Config::CONTEXT_WEB;
+        }
+
+        $userId = Identity::currentUserId($context);
 
         if ($userId === null) {
             return '';
@@ -167,6 +173,7 @@ class Renderer
             : null;
 
         return static::render(Config::view('identities'), [
+            'accountRef'     => Identity::accountReference($context, $userId),
             'accounts'       => Identity::linkedAccounts($userId),
             'connectable'    => Identity::connectableProviders($userId),
             'canUnlink'      => Config::allowUnlinkLast(),
