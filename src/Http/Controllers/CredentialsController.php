@@ -8,7 +8,6 @@ use Elcreator\aSocialAuth\Support\Config;
 use Elcreator\aSocialAuth\Support\Credentials;
 use Elcreator\aSocialAuth\Support\EmailVerifier;
 use Elcreator\aSocialAuth\Support\FlowState;
-use Elcreator\aSocialAuth\Support\Identity;
 use Elcreator\aSocialAuth\Support\Log;
 use Elcreator\aSocialAuth\Support\PendingLogin;
 use Elcreator\aSocialAuth\Support\SocialAuth;
@@ -17,7 +16,8 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * The e-mail-and-password forms.
+ * Password forms target the configured login context. Email changes also
+ * require the signed-in account that opened the identities widget.
  *
  * All four are POST and CSRF-protected — unlike the OAuth legs, these are
  * ordinary submissions from a page we rendered, so there is no reason to exempt
@@ -149,18 +149,16 @@ class CredentialsController extends SocialController
     /**
      * POST {prefix}/credentials/email
      *
-     * Claim an address for the account that is signed in. Nothing is written to
-     * the user until the link is followed.
+     * Claim an address for the account that opened the form. The address
+     * changes only after the user follows the confirmation link.
      */
     public function email(Request $request): RedirectResponse
     {
-        $context = $this->context($request);
-
         if (!Config::isEnabled() || !Config::emailVerificationEnabled()) {
             throw new NotFoundHttpException();
         }
 
-        $userId = Identity::currentUserId($context);
+        [$context, $userId] = $this->account($request);
 
         if ($userId === null) {
             return $this->back($request, $context, __('aSocialAuth::login.error_link_signed_out'), false);
@@ -220,18 +218,6 @@ class CredentialsController extends SocialController
         }
 
         return redirect()->away(Config::verifyRedirect($context));
-    }
-
-    /**
-     * The context these forms operate in.
-     *
-     * A signed-in session wins — that is what a "change my password" form on a
-     * profile page is operating in. Otherwise the configured resolution applies.
-     */
-    protected function context(Request $request): string
-    {
-        return Identity::currentContext()
-            ?? Config::resolveContext((string) $request->headers->get('referer', ''));
     }
 
     /**

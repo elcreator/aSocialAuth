@@ -34,7 +34,8 @@ class Credentials
      *
      * The core matches on username only. Accepting an e-mail as well is what
      * makes this consistent with the social half, where the e-mail is the
-     * identity the visitor actually remembers.
+     * identity the visitor actually remembers. Manager attempts must also
+     * pass the role check before the core can write the session.
      *
      * @throws ChallengeRequiredException a pipe wants a second factor
      * @throws SocialAuthException        refused
@@ -49,7 +50,7 @@ class Credentials
 
         $username = static::resolveUsername($login);
 
-        if ($username === null) {
+        if ($username === null || !in_array($context, [Config::CONTEXT_WEB, Config::CONTEXT_MGR], true)) {
             // Deliberately the same message as a wrong password: telling the two
             // apart turns the form into a way of testing which addresses have
             // accounts.
@@ -57,6 +58,12 @@ class Credentials
         }
 
         try {
+            if ($context === Config::CONTEXT_MGR) {
+                $model = Config::getUserModel();
+                $userId = (int) $model::query()->where('username', $username)->value('id');
+                SocialAuth::requireManagerAccess($userId);
+            }
+
             $user = \UserManager::login([
                 'username'   => $username,
                 'password'   => $password,
@@ -70,7 +77,7 @@ class Credentials
             ]);
         } catch (ChallengeRequiredException $e) {
             throw $e;
-        } catch (ServiceValidationException $e) {
+        } catch (ServiceValidationException | SocialAuthException $e) {
             throw SocialAuthException::lexicon('error_credentials_invalid');
         } catch (ServiceActionException $e) {
             // Blocked account, throttled, or a pipe refusing — the message was

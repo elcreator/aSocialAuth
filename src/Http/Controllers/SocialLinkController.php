@@ -24,22 +24,19 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 class SocialLinkController extends SocialController
 {
     /**
-     * Begin attaching a provider to the current account.
+     * Begin attaching a provider to the account signed in to the requested context.
      *
      * Route: GET {prefix}/{provider}/link
      */
     public function start(Request $request, string $provider)
     {
         $registered = $this->provider($provider);
-        $context    = Identity::currentContext() ?? Config::resolveContext(
-            (string) $request->headers->get('referer', '')
-        );
 
         if (!Config::linkingEnabled()) {
             throw new NotFoundHttpException();
         }
 
-        $userId = Identity::currentUserId($context);
+        [$context, $userId] = $this->account($request);
 
         if ($userId === null) {
             return $this->fail(__('aSocialAuth::login.error_link_signed_out'), $context);
@@ -66,7 +63,7 @@ class SocialLinkController extends SocialController
     }
 
     /**
-     * Detach a provider from the current account.
+     * Detach a provider from the account signed in to the requested context.
      *
      * Route: POST {prefix}/{provider}/unlink
      */
@@ -76,11 +73,7 @@ class SocialLinkController extends SocialController
             throw new NotFoundHttpException();
         }
 
-        $context = Identity::currentContext() ?? Config::resolveContext(
-            (string) $request->headers->get('referer', '')
-        );
-
-        $userId = Identity::currentUserId($context);
+        [$context, $userId] = $this->account($request);
 
         if ($userId === null) {
             return $this->fail(__('aSocialAuth::login.error_link_signed_out'), $context);

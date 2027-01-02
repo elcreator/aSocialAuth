@@ -26,7 +26,13 @@ Evolution CMS 3.x keeps manager users and web users in one `users` table, separa
 | `web` (default) | Front-end session, for a member area |
 | `auto` | Whichever side the flow started on |
 
-Manager login requires an explicit `ASOCIALAUTH_CONTEXT=mgr` or `auto`. Every manager social sign-in, including a resumed challenge, checks the user's current role before entering the login pipeline. Role 0 is refused; administrator role 1 and roles granting `access_permissions` are allowed. A Referer header only selects a requested context and never grants manager access.
+Password forms, social sign-in and account linking use the selected context even if the other session is active. For example, a customer signing in to the site leaves an open manager session intact. Linking and unlinking require a signed-in user in the selected context.
+
+With `auto`, a request from this site's manager page selects `mgr`. A missing or foreign `Referer` defaults to `web`. The callback uses the context saved before leaving for the provider. The identities widget reads the current page's CMS context when it renders.
+
+The identities widget includes a session reference to the displayed account. Old forms stop working if that user signs out or another user takes their place. If you published the identities view, copy the `_asa_account` field and link parameter from the [current template](../views/widget/identities.blade.php). Custom forms without a reference still work with a fixed context or a single session. With two active sessions in `auto`, the reference is required for linking, unlinking and email changes.
+
+Manager sign-in requires `ASOCIALAUTH_CONTEXT=mgr` or `auto`. Password and social sign-ins check the user's role before entering the manager login pipeline. Role 1 and roles granting `access_permissions` are allowed. Role 0 is refused. One Tap remains web-only.
 
 [![Sign in buttons on the manager login page](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/10-manager-login-button.webp)](https://raw.githubusercontent.com/elcreator/videoassets/main/aSocial/10-manager-login-button.mp4)
 

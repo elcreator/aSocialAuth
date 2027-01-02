@@ -191,7 +191,6 @@ describe('which form is shown', function () {
 describe('snippet parameters', function () {
     it('reads a string "0" as off, the way a snippet tag supplies it', function () {
         $flag = new ReflectionMethod(Renderer::class, 'flag');
-        $flag->setAccessible(true);
 
         expect($flag->invoke(null, '0'))->toBeFalse();
         expect($flag->invoke(null, 'false'))->toBeFalse();

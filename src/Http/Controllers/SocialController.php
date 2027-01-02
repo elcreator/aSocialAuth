@@ -7,6 +7,7 @@ use Elcreator\aSocialAuth\Exceptions\SocialAuthException;
 use Elcreator\aSocialAuth\Models\RegisteredProvider;
 use Elcreator\aSocialAuth\Support\Config;
 use Elcreator\aSocialAuth\Support\FlowState;
+use Elcreator\aSocialAuth\Support\Identity;
 use Elcreator\aSocialAuth\Support\Log;
 use Elcreator\aSocialAuth\Support\PendingLogin;
 use Elcreator\aSocialAuth\Support\ProviderRegistry;
@@ -18,10 +19,32 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Shared plumbing for the social endpoints.
+ * Shared request handling for social and password endpoints.
  */
 abstract class SocialController
 {
+    /**
+     * Select the target before looking up its user. An active session on the
+     * other side can belong to a different person in the same browser.
+     *
+     * @since 0.4.0
+     */
+    protected function context(Request $request): string
+    {
+        return Config::resolveContext((string) $request->headers->get('referer', ''));
+    }
+
+    /**
+     * Look up the owner of the widget before changing linked identities or email.
+     *
+     * @return array{string, ?int}
+     * @since 0.4.0
+     */
+    protected function account(Request $request): array
+    {
+        return Identity::accountForAction($this->context($request), $request->input('_asa_account'));
+    }
+
     /**
      * Resolve the {provider} segment to a provider the site actually offers.
      *

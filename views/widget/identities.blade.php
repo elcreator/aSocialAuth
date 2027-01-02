@@ -13,6 +13,7 @@
      *
      * @var \Illuminate\Support\Collection $accounts     SocialAccount rows, provider loaded
      * @var \Illuminate\Support\Collection $connectable  providers not yet linked
+     * @var string      $accountRef  session reference for the displayed account
      * @var bool        $canUnlink   whether removing the last identity is allowed
      * @var string|null $error
      * @var string|null $success
@@ -56,6 +57,7 @@
               method="post"
               action="{{ Config::credentialsUrl('email') }}">
             <input type="hidden" name="_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="_asa_account" value="{{ $accountRef }}">
             @if ($returnPath)
                 <input type="hidden" name="{{ $returnParam }}" value="{{ $returnPath }}">
             @endif
@@ -130,6 +132,7 @@
                               action="{{ Config::buildUnlinkUrl($provider->slug) }}"
                               onsubmit="return confirm({{ json_encode(__('aSocialAuth::login.confirm_unlink', ['provider' => $label])) }});">
                             <input type="hidden" name="_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="_asa_account" value="{{ $accountRef }}">
                             @if ($returnPath)
                                 <input type="hidden" name="{{ $returnParam }}" value="{{ $returnPath }}">
                             @endif
@@ -152,10 +155,11 @@
         <div class="asocialauth__buttons">
             @foreach ($connectable as $provider)
                 @php
-                    $url = Config::buildLinkUrl($provider->slug);
+                    $params = ['_asa_account' => $accountRef];
                     if ($returnPath) {
-                        $url .= '?' . http_build_query([$returnParam => $returnPath]);
+                        $params[$returnParam] = $returnPath;
                     }
+                    $url = Config::buildLinkUrl($provider->slug) . '?' . http_build_query($params);
                 @endphp
                 <a href="{{ $url }}" class="asocialauth__btn" rel="nofollow noopener">
                     @include('aSocialAuth::partials.icon', ['icon' => $provider->iconKey()])

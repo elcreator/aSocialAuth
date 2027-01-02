@@ -16,6 +16,8 @@ use Illuminate\Support\Collection;
  */
 class Identity
 {
+    private const ACCOUNT_REFS = 'asocialauth_accounts';
+
     /**
      * The logged-in user id for a context, or null when there is no session.
      */
@@ -35,11 +37,63 @@ class Identity
     }
 
     /**
+     * Remember which session rendered an account form. Keep one reference per
+     * side so opening another tab does not invalidate the first one.
+     *
+     * @since 0.4.0
+     */
+    public static function accountReference(string $context, int $userId): string
+    {
+        $entry = $_SESSION[self::ACCOUNT_REFS][$context] ?? null;
+
+        if (($entry['user_id'] ?? null) !== $userId) {
+            $entry = ['user_id' => $userId, 'reference' => bin2hex(random_bytes(16))];
+            $_SESSION[self::ACCOUNT_REFS][$context] = $entry;
+        }
+
+        return $entry['reference'];
+    }
+
+    /**
+     * Match a widget action to the same signed-in account, even when the
+     * browser omits the referer. A stale form must never select a new user.
+     *
+     * @return array{string, ?int} context and user, or null for a refused action
+     * @since 0.4.0
+     */
+    public static function accountForAction(string $context, mixed $reference): array
+    {
+        $auto = Config::configuredContext() === Config::CONTEXT_AUTO;
+
+        if ($reference === null) {
+            // Custom templates may predate the reference. In auto mode two
+            // active sessions make an unbound account action ambiguous.
+            if ($auto && static::currentUserId(Config::CONTEXT_WEB) && static::currentUserId(Config::CONTEXT_MGR)) {
+                return [$context, null];
+            }
+
+            return [$context, static::currentUserId($context)];
+        }
+
+        $contexts = $auto ? [Config::CONTEXT_WEB, Config::CONTEXT_MGR] : [$context];
+        foreach ($contexts as $side) {
+            $entry = $_SESSION[self::ACCOUNT_REFS][$side] ?? null;
+            $userId = static::currentUserId($side);
+
+            if ($userId !== null && ($entry['user_id'] ?? null) === $userId
+                && is_string($reference) && hash_equals($entry['reference'], $reference)) {
+                return [$side, $userId];
+            }
+        }
+
+        return [$context, null];
+    }
+
+    /**
      * The user id in whichever context has a session, manager first.
      *
-     * The manager is checked first because a visitor holding both sessions is an
-     * administrator looking at the manager, and that is the account the
-     * identities widget should be operating on.
+     * Use this to suppress a sign-in prompt when either session is active.
+     * Account actions must use currentUserId() with their own context.
      */
     public static function anyCurrentUserId(): ?int
     {
